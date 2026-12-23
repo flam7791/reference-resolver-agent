@@ -2,12 +2,15 @@
 
 [![CI](https://github.com/flam7791/reference-resolver-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/flam7791/reference-resolver-agent/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
-An auditable AI agent that turns messy bibliographic references into **verified links to the
-exact published work** (DOIs), and sends everything it is not sure about to a **human review
-queue** instead of guessing.
+**Matches messy references to the exact published work, and never invents one.**
 
-> Independent project. It uses the public Crossref and OpenAlex APIs and the Anthropic API. The
-> sample document describes a fictional organisation.
+**The problem.** Matching citations by hand takes skilled hours. String matching breaks on the mess, and an AI model alone will invent a convincing reference.
+
+![22 references: no wrong link, none invented, two sent to a person](docs/img/result.png)
+
+**The result.** Code decides what code can decide, and the model may only choose among records that were really found. Of 22 references, no link was wrong, none was invented and 2 went to a person, for 9 cents.
+
+> Independent project. It uses the public Crossref and OpenAlex services. The sample document describes a fictional organisation.
 
 > **Part of a portfolio.** Implements pattern [P4][aief-p4] (with [P7][aief-p7] for adjudication) of
 > the [AI engineering framework][aief], at its *Build* stage. [All repositories][aief-all].
@@ -16,21 +19,6 @@ queue** instead of guessing.
 [aief-all]: https://github.com/flam7791
 [aief-p4]: https://github.com/flam7791/ai-engineering-framework/blob/main/docs/patterns.md#p4-deterministic-first-model-chooses-among-retrieved-candidates
 [aief-p7]: https://github.com/flam7791/ai-engineering-framework/blob/main/docs/patterns.md#p7-bounded-judgment-a-typed-decision-from-a-closed-answer-set
-
-## The problem
-
-Organisations that publish in several languages spend skilled time matching citations to the
-exact work cited: the right **edition** of a report series, the right **language** version, the
-right **DOI**. Citations arrive in every style, with truncated titles, wrong years and mistyped
-DOIs.
-
-- **String matching alone** breaks on that mess.
-- **A language model alone** is worse: it will confidently invent a plausible DOI.
-
-This project shows the pattern in between. Code handles what code can decide. The model steps
-in only where the evidence is ambiguous, and only chooses among records that were actually
-retrieved. Anything still uncertain goes to a person, with the evidence attached. Quality and
-cost are measured on a gold set, and CI fails when quality drops.
 
 ## How it works
 
