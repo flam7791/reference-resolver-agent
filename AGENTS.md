@@ -46,7 +46,7 @@ Re-recording needs network access and a key or a local model, so ask before doin
 
 - A wrong link found anywhere becomes a gold case before the fix.
 - A change to a prompt, a model or the scoring makes recordings stale: re-record, then update
-  the results tables in the README from `evals/results*/eval.md`, never by hand.
+  the results tables in the README and `docs/evaluation.md` from `evals/results*/eval.md`, never by hand.
 - Thresholds are policy (`config.py`): change them only with an evaluation run that shows the
   trade-off.
 - Record every change in `CHANGELOG.md`; a design change goes in `docs/design-decisions.md`.
